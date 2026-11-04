@@ -6,8 +6,14 @@
 #
 #   build  Builds without keeping the result, to check that the build succeeds.
 #   push   Builds and pushes. Requires GITHUB_TOKEN set to a classic token with the repo and
-#          write:packages scopes.
+#          write:packages scopes, either in the environment or in a .env file next to this script.
 set -euo pipefail
+
+if [[ -f "$(dirname "$0")/.env" ]]; then
+    set -a
+    source "$(dirname "$0")/.env"
+    set +a
+fi
 
 ODOO_VERSION=19.0
 IMAGE=ghcr.io/metalsartigan/odoo
