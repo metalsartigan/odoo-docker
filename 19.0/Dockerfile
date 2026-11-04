@@ -73,8 +73,8 @@ RUN apt-get update && \
 
 # Install Odoo
 ENV ODOO_VERSION=19.0
-ARG ODOO_RELEASE=20261102
-ARG ODOO_SHA=a68201e81fff90efd7f7bc7f5f1d8ac43d633587
+ARG ODOO_RELEASE=20261104
+ARG ODOO_SHA=ce4106c3c8cba002b461829daa5fede2c63386f0
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb \
     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c - \
     && dpkg-deb -R odoo.deb odoo-deb \
