@@ -74,8 +74,8 @@ RUN apt-get update && \
 
 # Install Odoo
 ENV ODOO_VERSION=19.0
-ARG ODOO_RELEASE=20261104
-ARG ODOO_SHA=ce4106c3c8cba002b461829daa5fede2c63386f0
+ARG ODOO_RELEASE=20261203
+ARG ODOO_SHA=ec5e05aa01f7bec478d0657f37d76f33032e6aab
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb \
     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c - \
     # Fork: ubuntu 26.04 no longer ships python3-pypdf2, so the package dependency is repointed to python3-pypdf
